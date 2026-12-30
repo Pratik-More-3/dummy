@@ -60,3 +60,65 @@ const onGetTodos = () => {
 };
 
 
+
+
+
+
+// COMPLETE - Change Status
+const onCompleteTodo = (id) => {
+
+    todoArr.forEach(todo => {
+
+        if (todo.todoId === id) {
+
+            todo.isCompleted = !todo.isCompleted;
+
+        }
+
+    });
+
+    localStorage.setItem('todos', JSON.stringify(todoArr));
+
+    onGetTodos();
+
+};
+
+
+// GET DATA FROM LOCAL STORAGE
+const onLoadTodos = () => {
+
+    let data = localStorage.getItem('todos');
+
+    if (data) {
+
+        todoArr = JSON.parse(data);
+
+    }
+
+    onGetTodos();
+
+};
+
+
+// Event Listeners
+
+// CREATE - Add Todo
+const onAddTodo = (eve) => {
+
+    eve.preventDefault();
+
+    let todoObj = {
+        todoId: crypto.randomUUID(),
+        todoItem: todoItemControl.value,
+        isCompleted: false
+    };
+
+    todoArr.push(todoObj);
+
+    localStorage.setItem('todos', JSON.stringify(todoArr));
+
+    todoForm.reset();
+
+    onGetTodos();
+};
+todoForm.addEventListener('submit', onAddTodo);
