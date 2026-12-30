@@ -37,8 +37,8 @@ const onGetTodos = () => {
 
             <div>
                 <button class="btn btn-success btn-sm me-2"
-                    onclick="onCompleteTodo('${todo.todoId}')">
-                    Complete
+                onclick="onCompleteTodo('${todo.todoId}')">
+                Complete
                 </button>
 
                 <button class="btn btn-warning btn-sm me-2"
@@ -63,10 +63,12 @@ const onGetTodos = () => {
 
 
 
+// Initial Function Call
+onLoadTodos();
 
 // COMPLETE - Change Status
 const onCompleteTodo = (id) => {
-
+    
     todoArr.forEach(todo => {
 
         if (todo.todoId === id) {
@@ -122,3 +124,62 @@ const onAddTodo = (eve) => {
     onGetTodos();
 };
 todoForm.addEventListener('submit', onAddTodo);
+
+
+
+// UPDATE - Edit Todo
+const onEditTodo = (id) => {
+
+    editId = id;
+
+    let getObj = todoArr.find(todo => todo.todoId === id);
+
+    todoItemControl.value = getObj.todoItem;
+
+    addTodoBtn.classList.add('d-none');
+
+    updateTodoBtn.classList.remove('d-none');
+
+};
+
+
+// UPDATE - Save Edited Todo
+const onUpdateTodo = () => {
+
+    todoArr.forEach(todo => {
+
+        if (todo.todoId === editId) {
+
+            todo.todoItem = todoItemControl.value;
+
+        }
+
+    });
+
+    localStorage.setItem('todos', JSON.stringify(todoArr));
+
+    todoForm.reset();
+
+    editId = null;
+
+    addTodoBtn.classList.remove('d-none');
+
+    updateTodoBtn.classList.add('d-none');
+
+    onGetTodos();
+    
+};
+updateTodoBtn.addEventListener('click', onUpdateTodo);
+
+
+
+// DELETE - Remove Todo
+const onRemoveTodo = (id) => {
+
+    todoArr = todoArr.filter(todo => todo.todoId !== id);
+
+    localStorage.setItem('todos', JSON.stringify(todoArr));
+
+    onGetTodos();
+
+};
